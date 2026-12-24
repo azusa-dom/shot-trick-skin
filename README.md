@@ -23,15 +23,27 @@
 
 当天完成满 3、6、10 个任务，待机样子依次变成 `toast`、`drunk`、`dizzy`，第二天清零。动作和时长都写在 [`plugin/main.js`](plugin/main.js) 开头的两张表里。
 
-界面部分：任务框是小酒杯（完成后倒满），二级标题是磨砂半透明的粉色块，分割线是袖口的缝线，背景图压暗后铺在笔记后面，空标签页显示原图。
+界面部分：吧台有酒架、吊灯和台面（`plugin/bar/` 里的 SVG 是自己画的），任务框是小酒杯，二级标题是半透明的粉色块，分割线是袖口的缝线。其余按钮外框和装饰都收掉了，空标签页显示完整的图。
+
+## 深色 / 浅色
+
+点吧台的吊灯就能切换，也可以用命令面板里的“切换浅色/深色模式”。两套配色都按散光的阅读需要调过：不用纯黑和纯白，文字后面是一整块几乎纯色的底，行距 1.8，笔画不做细化处理。
+
+| 对比度 | 正文 | 行内代码 | 链接 | 文件列表 |
+|---|---|---|---|---|
+| 深色 | 12 | 11.9 | 7.2 | 8.3 |
+| 浅色 | 13 | 10 | 5.9 | 6.2 |
+
+深色底上隐约有背景图，最亮处的对比度会低一些，正文仍有 9.6。字号跟随 Obsidian 自己的设置，推荐 17。
 
 ## 安装
 
-需要桌面版 Obsidian、Ultra Lobster 主题和深色模式。
+需要桌面版 Obsidian 和 Ultra Lobster 主题。
 
 1. 把 `plugin/` 复制到库里，改名为 `.obsidian/plugins/shot-trick-skin/`。
 2. 在这个文件夹里放入图片：
-   - `bg.webp`：背景图。
+   - `bg.webp`：深色模式空标签页的图；`bg-soft.webp`：同一张图的模糊版，铺在文字后面。
+   - `bg-day.webp`：浅色模式空标签页的图。
    - `frames/<帧名>.webp`：上表和待机用到的 27 帧，透明底，画布 728 × 440，人物水平居中、底边贴住画布底部。完整帧名：`smile raise offer toast laugh drunk drink pinch wink bang fluster stand chin spill queasy hold dizzy swirl wince shock reel fall legs1 legs2 nod1 nod2 sleep`
 3. 在设置 → 第三方插件里启用“酒诡皮肤”。
 

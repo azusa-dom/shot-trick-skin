@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="62" height="54" viewBox="0 0 62 54" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="shaker" d="M10.500 51L7 24V18H11V11Q17 5 23 11V18H27V24L23.500 51Z"/>
+    <path id="glass" d="M35 31H57Q56 41 47.500 42V49H52V51H40V49H44.500V42Q36 41 35 31Z"/>
+  </defs>
+  <g fill="#ffdde4" stroke="#ffdde4" stroke-width="5"><use xlink:href="#shaker"/><use xlink:href="#glass"/><circle cx="46" cy="28" r="5"/></g>
+  <use xlink:href="#shaker" fill="#8f8893"/>
+  <path d="M12.500 27L15 48" stroke="#d9d3dc" stroke-width="2.600" fill="none"/>
+  <path d="M7 24H27M11 18H23" stroke="#120b0e" stroke-width="1.500"/>
+  <use xlink:href="#shaker" fill="none" stroke="#120b0e" stroke-width="1.700"/>
+  <path d="M46 24Q47 17 53 15" stroke="#120b0e" stroke-width="1.500" fill="none"/>
+  <circle cx="46" cy="28" r="5" fill="#ff5470" stroke="#120b0e" stroke-width="1.500"/>
+  <use xlink:href="#glass" fill="#ffc6d5" stroke="#120b0e" stroke-width="1.500"/>
+</svg>

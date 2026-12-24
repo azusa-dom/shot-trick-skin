@@ -7,6 +7,8 @@
 !plugin/main.js
 !plugin/manifest.json
 !plugin/styles.css
+!plugin/bar/
+!plugin/bar/*.svg
 !art/
 !art/frames.py
 !art/icons.py

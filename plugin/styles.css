@@ -1,69 +1,176 @@
-/* 酒诡皮肤 — sits on Ultra Lobster's "abaddon glass" subtheme (kneecaps, MIT).
-   Character art © its game's creators; personal use only. */
+/* 酒诡皮肤 — sits on the Ultra Lobster theme (MIT). Character art © its game's creators; personal use only.
+   Two palettes, tuned for reading with astigmatism: no pure black or white, one flat surface behind text,
+   sturdier strokes and open lines. `:not(#_)` matches everything and outranks the theme's long !important selectors. */
 
 body.shot-trick.theme-dark {
   /* #FF7CA2; !important because Obsidian writes the picked accent inline on <body> */
   --accent-h: 343 !important;
   --accent-s: 100% !important;
   --accent-l: 74.3% !important;
-
-  --proxy-00: #0b0709;
-  --proxy-10: #1a1216;
-  --proxy-20: #0f0a0c;
-  --color-base-30: #33262d;
-  --color-base-35: #402f38;
-  --color-base-40: #533e49;
-  --color-base-50: #b3a1ac;
-  --color-base-60: #a08e99;
-  --color-base-70: #eadfe4;
-  --color-base-100: #fff3f6;
-  --background-modifier-border-alt: #33262d !important;
-  --glass-border-light: #ffb3c8;
-  --glass-border-dark: #533e49;
-
+  --proxy-00: #1e171b;
+  --proxy-10: #261d22;
+  --proxy-20: #1a1317;
+  --color-base-30: #3a2d34;
+  --color-base-35: #46363f;
+  --color-base-40: #594550;
+  --color-base-50: #bdaeb6;
+  --color-base-60: #a898a1;
+  --color-base-70: #ddd2d7;
+  --color-base-100: #f1e7eb;
+  --background-modifier-border-alt: #3a2d34 !important;
+  --text-selection: rgba(255, 124, 162, 0.3);
   --color-pink: #ff7ca2;
   --color-pink-rgb: 255, 124, 162;
-  --color-red: #ff5470;
-  --color-red-rgb: 255, 84, 112;
+  --color-red: #ff6b82;
+  --color-red-rgb: 255, 107, 130;
   --color-orange: #ffa25e;
   --color-orange-rgb: 255, 162, 94;
-  --text-selection: rgba(255, 124, 162, 0.34);
 
-  --st-stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 5H16M8 1V9' stroke='%23a08e99' stroke-width='1.6'/%3E%3C/svg%3E");
+  --st-paper: linear-gradient(rgba(30, 23, 27, 0.92), rgba(30, 23, 27, 0.92)), var(--st-soft) center / cover fixed, #1e171b;
+  --st-line: rgba(255, 179, 200, 0.14);
+  --st-h2: #ffd3df;
+  --st-h2-bg: rgba(255, 124, 162, 0.17);
+  --st-h3: #ff9dba;
+  --st-code: #e2d0d7;
+  --st-overdue: #ffb27a;
+  --st-wall: #1c1217;
+  --st-dusk: rgba(18, 11, 14, 0.62);
+  --st-shelf-now: var(--st-shelf);
+  --st-counter-now: var(--st-counter);
+  --st-stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='10'%3E%3Cpath d='M0 5H88M12 1V9M28 1V9M44 1V9M60 1V9M76 1V9' stroke='%23a898a1' stroke-width='1.4'/%3E%3C/svg%3E");
+  --st-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.2 13.6H12.8' stroke='%23d8c9d1' stroke-width='1.3'/%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%23d8c9d1' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --st-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.7 5.6H14.3L13.2 16.2H4.8Z' fill='%23ff7ca2'/%3E%3Cpath d='M3.7 5.6H14.3' stroke='%23ffdde4' stroke-width='1.6'/%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%23ffdde4' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* the picture stays recognisable: a flat ink veil instead of the theme's 25px blur, none on an empty tab */
-body.shot-trick.theme-dark.ulu-abaddon-glass-d:not(.is-mobile) .workspace-split.mod-root .view-content {
-  background-image: none !important;
-  backdrop-filter: none !important;
+body.shot-trick.theme-light {
+  /* a deep rose: #FF7CA2 itself is too pale to read on a light page */
+  --accent-h: 339 !important;
+  --accent-s: 60% !important;
+  --accent-l: 42% !important;
+  --color-base-00: #f8f3f4;
+  --color-base-10: #f1e7ea;
+  --color-base-20: #f4ebee;
+  --color-base-25: #ecdfe4;
+  --color-base-30: #e3d1d8;
+  --color-base-35: #dac5cd;
+  --color-base-40: #cdb2bc;
+  --color-base-50: #6b5560;
+  --color-base-60: #75606a;
+  --color-base-70: #33272d;
+  --color-base-100: #21171c;
+  --text-selection: rgba(255, 124, 162, 0.32);
+  background: #f7d9e2 !important;
+
+  --st-paper: #f8f3f4;
+  --st-line: rgba(120, 60, 82, 0.18);
+  --st-h2: #6d1f3c;
+  --st-h2-bg: rgba(255, 124, 162, 0.26);
+  --st-h3: #a02a54;
+  --st-code: #55323f;
+  --st-overdue: #a8480c;
+  --st-wall: #f8dfe7;
+  --st-dusk: rgba(94, 48, 66, 0.4);
+  --st-shelf-now: var(--st-shelf-day);
+  --st-counter-now: var(--st-counter-day);
+  --st-stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='10'%3E%3Cpath d='M0 5H88M12 1V9M28 1V9M44 1V9M60 1V9M76 1V9' stroke='%23a06a7e' stroke-width='1.4'/%3E%3C/svg%3E");
+  --st-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.2 13.6H12.8' stroke='%235a4650' stroke-width='1.3'/%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%235a4650' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --st-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.7 5.6H14.3L13.2 16.2H4.8Z' fill='%23ff7ca2'/%3E%3Cpath d='M3.7 5.6H14.3' stroke='%23c9567a' stroke-width='1.6'/%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%235a2a3c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-.shot-trick.theme-dark .mod-root .workspace-tabs,
-.shot-trick.theme-dark .mod-root .workspace-tabs:has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > [data-type="empty"]) .workspace-leaf-content:not([data-type="empty"]) {
-  background-color: rgba(13, 8, 10, 0.8);
+
+/* reading */
+.shot-trick :is(.markdown-rendered, .markdown-source-view.mod-cm6) {
+  --line-height-normal: 1.8;
+  -webkit-font-smoothing: auto; /* the theme's "antialiased" thins every stroke */
+  letter-spacing: 0.01em;
 }
-.shot-trick.theme-dark .mod-root .workspace-tabs:has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > [data-type="empty"]) {
-  background-color: transparent;
-}
-.shot-trick.theme-dark .workspace-split.mod-root .workspace-leaf-content[data-type="empty"] .empty-state-container {
+.shot-trick .markdown-rendered :is(p, li) { line-height: 1.8; }
+.shot-trick :is(.nav-files-container, .markdown-rendered td, .markdown-rendered th) { -webkit-font-smoothing: auto; }
+.shot-trick :is(.nav-file-title, .nav-folder-title) { --nav-item-size: 14px; }
+.shot-trick :is(.markdown-rendered strong, .cm-strong) { color: var(--color-base-100); }
+
+/* one opaque sheet behind text, so stacked tabs never show through each other; an empty tab shows the whole picture */
+.shot-trick:not(#_) :is(.workspace-split.mod-sidedock, .workspace-ribbon, .workspace-tabs.mod-stacked .workspace-tab-header),
+.shot-trick:not(#_) .mod-root :is(.workspace-tabs, .workspace-leaf-content) { background: var(--st-paper); }
+.shot-trick:not(#_) .mod-root :is(.workspace-tabs:has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > [data-type="empty"]), .workspace-leaf-content[data-type="empty"]) { background: none; }
+.shot-trick.theme-light:not(#_):not(#_) .mod-root .workspace-leaf-content[data-type="empty"] { background: #f7d9e2 var(--st-day) center bottom / cover; }
+.shot-trick .workspace-leaf-content[data-type="empty"] .empty-state { justify-content: end; padding-bottom: 72px; } /* below her face */
+.shot-trick .workspace-leaf-content[data-type="empty"] .empty-state-container {
   padding: 18px 28px;
   border-radius: 14px;
-  background: rgba(13, 8, 10, 0.72);
+  background: var(--st-paper);
 }
-.shot-trick.theme-dark :is(.workspace-split.mod-sidedock, .workspace-ribbon) { background-color: rgba(13, 8, 10, 0.66); }
 
-/* her stage: she stands behind the bar, today's glasses stand on it */
+.shot-trick.theme-light:not(#_) .workspace { background: none !important; }
+
+/* quiet chrome: the theme's pills, rims, rails and dots go. She is the only decorated thing on screen. */
+.shot-trick:not(#_) :is(.workspace-tab-header-container-inner, .view-header-left, .view-header-title-container, .view-actions,
+  .workspace-drawer-vault-switcher, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button, .workspace-tab-header-inner,
+  .mod-sidedock .workspace-tab-header, .view-content) {
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.shot-trick:not(#_) .mod-stacked .workspace-tab-header { flex-shrink: 0 !important; border-color: transparent; box-shadow: none; } /* the theme lets three tabs squeeze it to 1px */
+.shot-trick:not(#_) .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--color-accent); color: var(--color-accent); }
+.shot-trick:not(#_) .nav-folder-title-content { background: none !important; box-shadow: none !important; }
+.shot-trick:not(#_) .nav-folder > .nav-folder-children { border-color: transparent !important; }
+.shot-trick:not(#_) .nav-folder-title:not(:hover) > .collapse-icon { opacity: 0 !important; }
+/* fold moons only where the pointer is, or where something is folded away */
+.shot-trick:not(#_) .cm-line:not(:hover) > .cm-fold-indicator:not(.is-collapsed) .collapse-indicator,
+.shot-trick:not(#_) .markdown-rendered :is(h1, h2, h3, h4, h5, h6):not(:hover, .is-collapsed) > .collapse-indicator { opacity: 0 !important; }
+/* the theme's fold moon lands on top of the number pill */
+.shot-trick .cm-line:has(> .cm-formatting-list-ol) .collapse-indicator { translate: -1.1em; }
+/* code and links read as text, not as chips */
+.shot-trick:not(#_) :is(.markdown-rendered :not(pre) > code, .cm-inline-code) {
+  padding-inline: 0.1em;
+  border: none;
+  background: none !important;
+  color: var(--st-code);
+  font-size: 0.93em;
+  font-weight: 500;
+}
+.shot-trick:not(#_) :is(strong, .cm-strong) code, .shot-trick:not(#_) .cm-strong.cm-inline-code { font-weight: 700; }
+.shot-trick:not(#_) .internal-link { border-color: transparent !important; background: none !important; }
+.shot-trick:not(#_) .tasks-backlink a { color: var(--color-base-60); }
+
+/* her bar: shelves and lamps behind her, today's glasses and the shaker on the counter in front */
 .workspace-split.mod-left-split > .st-stage {
   position: relative;
   order: 1;
   flex: none;
-  height: 236px;
-  margin: 6px 8px 4px;
+  height: 250px;
+  margin: 8px 8px 6px;
   overflow: hidden;
+  border-radius: 14px;
+  background: var(--st-wall) var(--st-shelf-now) center top / 240px 206px repeat-x;
   cursor: pointer;
 }
+.st-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--st-dusk);
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.st-stage.is-asleep::before { opacity: 0.62; }
+.st-stage > .st-switch {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 14px 14px 0 0;
+  background: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.st-stage > .st-switch:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -3px; }
 .st-girl {
   position: absolute;
-  bottom: 14px;
+  bottom: 44px;
   left: 50%;
   width: 364px;
   max-width: none;
@@ -74,82 +181,76 @@ body.shot-trick.theme-dark.ulu-abaddon-glass-d:not(.is-mobile) .workspace-split.
 .st-bar {
   position: absolute;
   inset: auto 0 0;
-  height: 16px;
-  border-radius: 5px;
-  background: #2a1a21;
-  border-top: 3px solid var(--color-accent);
+  height: 46px;
+  background: var(--st-counter-now) center / 64px 46px repeat-x;
 }
-.st-bar::before {
+.st-bar::before,
+.st-bar::after {
   content: "";
   position: absolute;
-  bottom: 100%;
-  left: 8px;
-  width: calc(var(--shots, 0) * 22px);
-  height: 24px;
-  margin-bottom: 1px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath d='M4.6 8H17.4L16 22H6Z' fill='%23ff7ca2'/%3E%3Cpath d='M4.6 8H17.4' stroke='%23ffdde4' stroke-width='2'/%3E%3Cpath d='M4 3H18L16 22H6Z' fill='none' stroke='%23fff3f6' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") left / 22px 24px repeat-x;
-  filter: drop-shadow(0 0 1.5px #0b0709);
+  bottom: 38px;
+}
+.st-bar::before {
+  left: 10px;
+  width: min(var(--shots, 0) * 20px, round(down, 100% - 84px, 20px)); /* whole glasses, up to the shaker */
+  height: 27px;
+  background: var(--st-glass) left / 20px 27px repeat-x;
+}
+.st-bar::after {
+  right: 8px;
+  width: 62px;
+  height: 54px;
+  background: var(--st-props) center / contain no-repeat;
 }
 @media (max-height: 620px) {
   .workspace-split.mod-left-split > .st-stage { display: none; }
 }
 
-/* title and rules: the stitching on her cuffs */
-.shot-trick.theme-dark .inline-title {
-  padding-bottom: 0.45em;
-  background: var(--st-stitch) left bottom / 16px 10px repeat-x;
-}
-.shot-trick.theme-dark .markdown-rendered hr,
-.shot-trick.theme-dark .markdown-source-view.mod-cm6 .cm-line hr {
+/* title and rules: one short run of the stitching on her cuffs */
+.shot-trick .inline-title { padding-bottom: 0.45em; background: var(--st-stitch) left bottom / 88px 10px no-repeat; }
+.shot-trick .markdown-rendered hr,
+.shot-trick .markdown-source-view.mod-cm6 .cm-line hr {
   height: 10px;
   border: none;
-  background: var(--st-stitch) left center / 16px 10px repeat-x;
+  background: var(--st-stitch) center / 88px 10px no-repeat;
 }
 
-/* H2: frosted pink, so the picture carries on behind it */
-.shot-trick.theme-dark .markdown-rendered h2,
-.shot-trick.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+/* H2: a see-through pink block */
+.shot-trick .markdown-rendered h2,
+.shot-trick .markdown-source-view.mod-cm6 .HyperMD-header-2 {
   width: fit-content;
   max-width: 100%;
   padding: 0.12em 0.5em 0.16em;
   border: none;
   border-radius: 8px;
-  background: rgba(255, 124, 162, 0.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 179, 200, 0.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  color: #ffdde6;
+  background: var(--st-h2-bg);
+  color: var(--st-h2);
 }
-.shot-trick.theme-dark .markdown-rendered h2::after { display: none; }
-.shot-trick.theme-dark :is(.markdown-rendered h2, .HyperMD-header-2) :is(span, a, strong, em, code) { color: inherit; }
-.shot-trick.theme-dark :is(.markdown-rendered h2 code, .HyperMD-header-2 .cm-inline-code) { background: rgba(13, 8, 10, 0.35) !important; border: none; box-shadow: none; }
-.shot-trick.theme-dark :is(.markdown-rendered h2, .HyperMD-header-2) .collapse-indicator { translate: -0.6em; }
-.shot-trick.theme-dark :is(.markdown-rendered h3, .HyperMD-header-3, .HyperMD-header-3 .cm-header-3) { color: #ff9dba; }
+.shot-trick .markdown-rendered h2::after { display: none; }
+.shot-trick:not(#_) :is(.markdown-rendered h2, .HyperMD-header-2) :is(span, a, strong, em, code) { color: inherit; }
+.shot-trick :is(.markdown-rendered h2, .HyperMD-header-2) .collapse-indicator { translate: -0.6em; }
+.shot-trick :is(.markdown-rendered h3, .HyperMD-header-3, .HyperMD-header-3 .cm-header-3) { color: var(--st-h3); }
 
-/* tables: see-through like the headings, not solid slabs */
-.shot-trick.theme-dark .markdown-rendered table {
-  background: rgba(255, 124, 162, 0.055) !important;
-  border: 1px solid rgba(255, 179, 200, 0.13) !important;
-  box-shadow: none !important;
-}
-.shot-trick.theme-dark .bases-table-container { background-color: rgba(255, 124, 162, 0.04); }
-.shot-trick.theme-dark .bases-thead { background-color: rgba(38, 26, 32, 0.92); } /* sticky: rows scroll under it */
-/* the theme's fold moon lands on top of the number pill */
-.shot-trick.theme-dark .cm-line:has(> .cm-formatting-list-ol) .collapse-indicator { translate: -1.1em; }
+/* tables: rows only */
+.shot-trick:not(#_) .markdown-rendered table { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+.shot-trick:not(#_) .markdown-rendered :is(td, th) { border: none !important; border-bottom: 1px solid var(--st-line) !important; box-shadow: none; }
+.shot-trick:not(#_) .markdown-rendered td { opacity: 1; }
+.shot-trick:not(#_) .markdown-rendered td::after { display: none !important; }
+.shot-trick:not(#_) .markdown-rendered th { color: var(--color-base-50); }
+.shot-trick:not(#_) :is(.bases-view, .bases-table-container) { background: none; border-color: transparent; }
+.shot-trick:not(#_) .bases-td { box-shadow: none; }
+.shot-trick:not(#_) .bases-thead { background: var(--color-base-10); }
 
 /* tasks: an empty shot glass, poured when done; other task marks keep the theme's icons */
-.shot-trick.theme-dark input[type="checkbox"].task-list-item-checkbox:is(:not([data-task]), [data-task=""], [data-task=" "], [data-task="x"], [data-task="X"]) {
+.shot-trick input[type="checkbox"].task-list-item-checkbox:is(:not([data-task]), [data-task=""], [data-task=" "], [data-task="x"], [data-task="X"]) {
   border: none;
   border-radius: 3px;
   box-shadow: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%23d8c9d1' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M5.2 13.6H12.8' stroke='%23d8c9d1' stroke-width='1.2'/%3E%3C/svg%3E") center / 18px no-repeat;
+  background: var(--st-empty) center / 18px no-repeat;
 }
-.shot-trick.theme-dark input[type="checkbox"].task-list-item-checkbox:checked:is(:not([data-task]), [data-task="x"], [data-task="X"]) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.7 5.6H14.3L13.2 16.2H4.8Z' fill='%23ff7ca2'/%3E%3Cpath d='M3.7 5.6H14.3' stroke='%23ffdde4' stroke-width='1.6'/%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%23ffdde4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-.shot-trick.theme-dark input[type="checkbox"].task-list-item-checkbox:is(:not([data-task]), [data-task=""], [data-task=" "], [data-task="x"], [data-task="X"])::after {
-  display: none;
-}
+.shot-trick input[type="checkbox"].task-list-item-checkbox:checked:is(:not([data-task]), [data-task="x"], [data-task="X"]) { background-image: var(--st-full); }
+.shot-trick input[type="checkbox"].task-list-item-checkbox:is(:not([data-task]), [data-task=""], [data-task=" "], [data-task="x"], [data-task="X"])::after { display: none; }
 
-/* PhD-Dashboard cards are green-tinted, and PhD-Hub's overdue #a8482f is too dark here */
-.shot-trick.theme-dark .phd-dash { --phd-card-bg: rgba(32, 23, 27, 0.9); --phd-border: #533e49; --phd-muted: #b3a1ac; }
-.shot-trick.theme-dark .phd-hub [data-task-due^="past"] > .tasks-list-text .task-due { color: #ffa25e; }
+/* PhD-Dashboard cards are green-tinted, and PhD-Hub's overdue #a8482f is too dark at night */
+.shot-trick.theme-dark .phd-dash { --phd-card-bg: rgba(38, 29, 34, 0.9); --phd-border: #594550; --phd-muted: #bdaeb6; }
+.shot-trick .phd-hub [data-task-due^="past"] > .tasks-list-text .task-due { color: var(--st-overdue); }

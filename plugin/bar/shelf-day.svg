@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="206" viewBox="0 0 240 206">
+  <defs>
+    <path id="wine" d="M-5.500 0V-22C-5.500 -27 -2.200 -28 -2.200 -33V-43H2.200V-33C2.200 -28 5.500 -27 5.500 -22V0Z"/>
+    <path id="slim" d="M-4 0V-27L-1.600 -32V-40H1.600V-32L4 -27V0Z"/>
+    <path id="flask" d="M-2.300 -31H2.300V-18.500A9.500 9.500 0 1 1 -2.300 -18.500Z"/>
+    <path id="square" d="M-8 0V-19L-3 -24V-32H3V-24L8 -19V0Z"/>
+    <path id="coupe" d="M-9 -24H9C9 -16 4 -13 1 -12.500V-2H6V0H-6V-2H-1V-12.500C-4 -13 -9 -16 -9 -24Z"/>
+    <g id="lamp">
+      <path d="M-12 30H12L36 206H-36Z" fill="#ffffff" opacity=".5"/>
+      <path d="M0 0V14" stroke="#b06a80" stroke-width="1.500"/>
+      <path d="M-6 30A6 5 0 0 0 6 30Z" fill="#ffffff"/>
+      <path d="M-5 14H5L13 30H-13Z" fill="#ff7ca2"/>
+    </g>
+  </defs>
+  <g fill="#d98fa7"><path d="M0 100H240V105H0Z"/><path d="M0 164H240V169H0Z"/></g>
+  <g fill="#c4708c33"><path d="M0 105H240V109H0Z"/><path d="M0 169H240V173H0Z"/></g>
+  <g fill="#efbccb"><use xlink:href="#wine" x="42" y="100"/><use xlink:href="#wine" x="198" y="100"/><use xlink:href="#slim" x="83" y="100"/><use xlink:href="#slim" x="157" y="100"/><use xlink:href="#flask" x="34" y="164"/><use xlink:href="#flask" x="206" y="164"/><use xlink:href="#square" x="78" y="164"/><use xlink:href="#square" x="162" y="164"/></g>
+  <g fill="#e5a5b9"><use xlink:href="#square" x="19" y="100"/><use xlink:href="#square" x="221" y="100"/><use xlink:href="#wine" x="103" y="100"/><use xlink:href="#wine" x="137" y="100"/><use xlink:href="#slim" x="13" y="164"/><use xlink:href="#slim" x="227" y="164"/><use xlink:href="#flask" x="120" y="164"/></g>
+  <g fill="#d47f9a"><use xlink:href="#flask" x="62" y="99"/><use xlink:href="#flask" x="178" y="99"/><use xlink:href="#square" x="120" y="100"/><use xlink:href="#wine" x="56" y="164"/><use xlink:href="#wine" x="184" y="164"/><use xlink:href="#coupe" x="100" y="164"/><use xlink:href="#coupe" x="140" y="164"/></g>
+  <g fill="#fff5f8" opacity=".8"><path d="M14 86h10v8h-10zM216 86h10v8h-10zM38.500 84h7v9h-7zM194.500 84h7v9h-7zM52.500 148h7v9h-7zM180.500 148h7v9h-7zM73 150h10v8h-10zM157 150h10v8h-10z"/></g>
+  <use xlink:href="#lamp" x="36"/><use xlink:href="#lamp" x="204"/>
+</svg>

@@ -3,7 +3,7 @@ Run with the shot-trick-art venv: python frames.py  ->  ../plugin/frames/*.webp 
 from pathlib import Path
 import cv2, numpy as np
 from scipy import ndimage as nd
-from PIL import Image
+from PIL import Image, ImageFilter
 
 root = Path(__file__).parent.parent
 W, H, BELT, TALL = 728, 440, 396, 340  # canvas, belt-cross line, horn-to-belt height (2x pixels)
@@ -103,7 +103,16 @@ def main():
     for name, im in done.items():
         im.save(dst / f"{name}.webp", quality=88)
     bg = Image.open(root / "source/21.webp").convert("RGB")
-    bg.crop((36, 36, bg.width - 36, bg.height - 36)).save(root / "plugin/bg.webp", quality=90)
+    bg = bg.crop((36, 36, bg.width - 36, bg.height - 36))
+    bg.save(root / "plugin/bg.webp", quality=90)
+    # what lies behind text: shapes only, no line art
+    bg.resize((960, 540)).filter(ImageFilter.GaussianBlur(9)).save(root / "plugin/bg-soft.webp", quality=92)
+    # light mode, empty tab: finger guns on flat blush
+    rgb, a = cut(load(11), 1.55)
+    day = Image.new("RGB", (1984, 1116), (247, 217, 226))
+    fig = Image.fromarray(np.dstack([rgb, a * 255]).round().astype("uint8"))
+    day.paste(fig, ((day.width - fig.width) // 2, day.height - fig.height), fig)
+    day.save(root / "plugin/bg-day.webp", quality=90)
     print(len(done), "frames", sum(f.stat().st_size for f in dst.iterdir()) // 1024, "KB; bg", (root / "plugin/bg.webp").stat().st_size // 1024, "KB")
     return done
 

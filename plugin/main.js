@@ -46,9 +46,17 @@ module.exports = class ShotTrickSkin extends Plugin {
     // Ultra Lobster's own glass subtheme and custom-background switch
     this.classes = ["shot-trick", "ulu-abaddon-glass-d", "ulu-enable-custom-bg"];
     document.body.addClasses(this.classes);
-    document.body.style.setProperty("--ulu-custom-bg-snippet", `url("${url("bg.webp")}")`);
+    const vars = { "--ulu-custom-bg-snippet": "bg.webp", "--st-soft": "bg-soft.webp", "--st-day": "bg-day.webp" };
+    for (const n of ["shelf", "counter", "shelf-day", "counter-day", "glass", "props"]) vars[`--st-${n}`] = `bar/${n}.svg`;
+    for (const v in vars) document.body.style.setProperty(v, `url("${url(vars[v])}")`);
+    this.register(() => Object.keys(vars).forEach((v) => document.body.style.removeProperty(v)));
 
     this.stage = createDiv({ cls: "st-stage" });
+    // the lamps are the light switch
+    this.stage.createEl("button", { cls: "st-switch", attr: { "aria-label": "开灯 / 关灯（浅色 / 深色）" } }).addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.app.commands.executeCommandById("theme:toggle-light-dark");
+    });
     this.girl = this.stage.createEl("img", { cls: "st-girl", attr: { alt: "", draggable: "false" } });
     this.bar = this.stage.createDiv({ cls: "st-bar" });
     this.stage.addEventListener("click", () => this.poke());
@@ -60,12 +68,13 @@ module.exports = class ShotTrickSkin extends Plugin {
     window.clearTimeout(this.idle);
     this.stage.remove();
     document.body.removeClasses(this.classes);
-    document.body.style.removeProperty("--ulu-custom-bg-snippet");
   }
 
   start() {
     const { workspace, vault, metadataCache } = this.app;
     this.mount();
+    // Obsidian adds this stylesheet after onload; stacked tabs were measured without it
+    window.setTimeout(() => workspace.iterateRootLeaves((l) => l.parent.updateSlidingTabs?.()), 500);
     this.pour(0);
     this.play("hello");
     this.active();
@@ -161,6 +170,7 @@ module.exports = class ShotTrickSkin extends Plugin {
   active() {
     if (this.asleep) {
       this.asleep = false;
+      this.stage.removeClass("is-asleep");
       this.prio = -1;
       this.play("wake");
     }
@@ -168,6 +178,7 @@ module.exports = class ShotTrickSkin extends Plugin {
     this.idle = window.setTimeout(() => {
       this.prio = -1;
       this.asleep = true;
+      this.stage.addClass("is-asleep"); // lights down
       this.play("sleep");
     }, IDLE_MS);
   }
@@ -203,7 +214,7 @@ module.exports = class ShotTrickSkin extends Plugin {
     if (this.data.date !== today()) this.data = { date: today(), shots: 0 };
     this.data.shots = Math.max(0, this.data.shots + n);
     const { shots } = this.data;
-    this.bar.style.setProperty("--shots", Math.min(shots, 14));
+    this.bar.style.setProperty("--shots", shots);
     this.bar.setAttribute("aria-label", `今天完成 ${shots} 个任务`);
     if (n) this.saveData(this.data);
   }
