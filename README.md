@@ -45,6 +45,12 @@
 
 想换成别的角色，替换这些图片即可：`frames/` 里的 27 帧（透明底，画布 728 × 440，人物水平居中、底边贴住画布底部），以及 `bg.webp`（深色空标签页）、`bg-soft.webp`（它的模糊版，铺在文字后面）、`bg-day.webp`（浅色空标签页）。
 
+## 声音
+
+仓库不带声音。想让她出声，在插件文件夹里建一个 `sounds/`，放进以动作命名的音频，例如 `poke.mp3`；同一个动作放多个（`poke.mp3`、`poke2.mp3`）会随机播放，没有文件的动作保持安静。改动后重启插件生效。动作名：`hello open type palette search settings save copy paste undo create rename remove done undone allDone poke overpoke sleep wake`。
+
+游戏官方的[二创规范](https://alliance-arts.co.jp/en/news-detail/2794/)不允许原样转发语音和音效，也不允许解包提取，请勿上传或分享这个文件夹。
+
 ## 图片脚本
 
 `art/frames.py` 把白底分镜抠成统一比例的帧并加贴纸描边，裁切坐标对应我自己的素材，换图时要改开头的表。`art/icons.py` 用同一批素材画图标。依赖 `numpy opencv-python scipy pillow`。

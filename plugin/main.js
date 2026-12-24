@@ -43,6 +43,16 @@ module.exports = class ShotTrickSkin extends Plugin {
     this.frames = {};
     for (const n of names) (this.frames[n] = new Image()).src = url(`frames/${n}.webp`); // preloaded, so swaps never flash
 
+    // sounds/done.mp3, done2.mp3, ...: one is picked at random; an action without a file stays silent
+    this.voice = new Audio();
+    this.sounds = {};
+    const { adapter } = this.app.vault;
+    const dir = `${this.manifest.dir}/sounds`;
+    for (const f of (await adapter.exists(dir)) ? (await adapter.list(dir)).files : []) {
+      const name = f.split("/").pop().match(/^[a-z]+/i)?.[0];
+      if (ACTS[name]) (this.sounds[name] ??= []).push(adapter.getResourcePath(f));
+    }
+
     // Ultra Lobster's own glass subtheme and custom-background switch
     this.classes = ["shot-trick", "ulu-abaddon-glass-d", "ulu-enable-custom-bg"];
     document.body.addClasses(this.classes);
@@ -66,6 +76,7 @@ module.exports = class ShotTrickSkin extends Plugin {
   onunload() {
     window.clearTimeout(this.timer);
     window.clearTimeout(this.idle);
+    this.voice.pause();
     this.stage.remove();
     document.body.removeClasses(this.classes);
   }
@@ -133,7 +144,15 @@ module.exports = class ShotTrickSkin extends Plugin {
     if (name === this.act && steps.length === 1) return this.hold(steps[0][1]); // still typing: same pose, longer
     this.act = name;
     this.prio = prio;
+    this.say(name);
     this.run(steps, 0, () => this.rest());
+  }
+
+  say(name) {
+    const clips = this.sounds[name];
+    if (!clips) return;
+    this.voice.src = clips[Math.floor(Math.random() * clips.length)]; // cuts off the line before it
+    this.voice.play().catch(() => {}); // unreadable file, or nothing clicked yet
   }
 
   rest() {
