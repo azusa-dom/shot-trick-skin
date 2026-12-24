@@ -1,0 +1,16 @@
+# only code is published: the character art belongs to the game's creators
+*
+!.gitignore
+!LICENSE
+!README.md
+!plugin/
+!plugin/main.js
+!plugin/manifest.json
+!plugin/styles.css
+!art/
+!art/frames.py
+!art/icons.py
+!macos/
+!macos/icon.swift
+!macos/character-icons.sh
+!macos/pink-folders.sh

@@ -1,0 +1,9 @@
+{
+  "id": "shot-trick-skin",
+  "name": "酒诡皮肤",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "A bartender who lives in the sidebar and reacts to what you do. Needs the Ultra Lobster theme in dark mode.",
+  "author": "zoya",
+  "isDesktopOnly": true
+}

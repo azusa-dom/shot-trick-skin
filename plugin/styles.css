@@ -1,0 +1,155 @@
+/* 酒诡皮肤 — sits on Ultra Lobster's "abaddon glass" subtheme (kneecaps, MIT).
+   Character art © its game's creators; personal use only. */
+
+body.shot-trick.theme-dark {
+  /* #FF7CA2; !important because Obsidian writes the picked accent inline on <body> */
+  --accent-h: 343 !important;
+  --accent-s: 100% !important;
+  --accent-l: 74.3% !important;
+
+  --proxy-00: #0b0709;
+  --proxy-10: #1a1216;
+  --proxy-20: #0f0a0c;
+  --color-base-30: #33262d;
+  --color-base-35: #402f38;
+  --color-base-40: #533e49;
+  --color-base-50: #b3a1ac;
+  --color-base-60: #a08e99;
+  --color-base-70: #eadfe4;
+  --color-base-100: #fff3f6;
+  --background-modifier-border-alt: #33262d !important;
+  --glass-border-light: #ffb3c8;
+  --glass-border-dark: #533e49;
+
+  --color-pink: #ff7ca2;
+  --color-pink-rgb: 255, 124, 162;
+  --color-red: #ff5470;
+  --color-red-rgb: 255, 84, 112;
+  --color-orange: #ffa25e;
+  --color-orange-rgb: 255, 162, 94;
+  --text-selection: rgba(255, 124, 162, 0.34);
+
+  --st-stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 5H16M8 1V9' stroke='%23a08e99' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+/* the picture stays recognisable: a flat ink veil instead of the theme's 25px blur, none on an empty tab */
+body.shot-trick.theme-dark.ulu-abaddon-glass-d:not(.is-mobile) .workspace-split.mod-root .view-content {
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+.shot-trick.theme-dark .mod-root .workspace-tabs,
+.shot-trick.theme-dark .mod-root .workspace-tabs:has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > [data-type="empty"]) .workspace-leaf-content:not([data-type="empty"]) {
+  background-color: rgba(13, 8, 10, 0.8);
+}
+.shot-trick.theme-dark .mod-root .workspace-tabs:has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > [data-type="empty"]) {
+  background-color: transparent;
+}
+.shot-trick.theme-dark .workspace-split.mod-root .workspace-leaf-content[data-type="empty"] .empty-state-container {
+  padding: 18px 28px;
+  border-radius: 14px;
+  background: rgba(13, 8, 10, 0.72);
+}
+.shot-trick.theme-dark :is(.workspace-split.mod-sidedock, .workspace-ribbon) { background-color: rgba(13, 8, 10, 0.66); }
+
+/* her stage: she stands behind the bar, today's glasses stand on it */
+.workspace-split.mod-left-split > .st-stage {
+  position: relative;
+  order: 1;
+  flex: none;
+  height: 236px;
+  margin: 6px 8px 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.st-girl {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 364px;
+  max-width: none;
+  margin-left: -182px;
+  transform-origin: 50% 100%;
+  user-select: none;
+}
+.st-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 16px;
+  border-radius: 5px;
+  background: #2a1a21;
+  border-top: 3px solid var(--color-accent);
+}
+.st-bar::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 8px;
+  width: calc(var(--shots, 0) * 22px);
+  height: 24px;
+  margin-bottom: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath d='M4.6 8H17.4L16 22H6Z' fill='%23ff7ca2'/%3E%3Cpath d='M4.6 8H17.4' stroke='%23ffdde4' stroke-width='2'/%3E%3Cpath d='M4 3H18L16 22H6Z' fill='none' stroke='%23fff3f6' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") left / 22px 24px repeat-x;
+  filter: drop-shadow(0 0 1.5px #0b0709);
+}
+@media (max-height: 620px) {
+  .workspace-split.mod-left-split > .st-stage { display: none; }
+}
+
+/* title and rules: the stitching on her cuffs */
+.shot-trick.theme-dark .inline-title {
+  padding-bottom: 0.45em;
+  background: var(--st-stitch) left bottom / 16px 10px repeat-x;
+}
+.shot-trick.theme-dark .markdown-rendered hr,
+.shot-trick.theme-dark .markdown-source-view.mod-cm6 .cm-line hr {
+  height: 10px;
+  border: none;
+  background: var(--st-stitch) left center / 16px 10px repeat-x;
+}
+
+/* H2: frosted pink, so the picture carries on behind it */
+.shot-trick.theme-dark .markdown-rendered h2,
+.shot-trick.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.12em 0.5em 0.16em;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 124, 162, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 179, 200, 0.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: #ffdde6;
+}
+.shot-trick.theme-dark .markdown-rendered h2::after { display: none; }
+.shot-trick.theme-dark :is(.markdown-rendered h2, .HyperMD-header-2) :is(span, a, strong, em, code) { color: inherit; }
+.shot-trick.theme-dark :is(.markdown-rendered h2 code, .HyperMD-header-2 .cm-inline-code) { background: rgba(13, 8, 10, 0.35) !important; border: none; box-shadow: none; }
+.shot-trick.theme-dark :is(.markdown-rendered h2, .HyperMD-header-2) .collapse-indicator { translate: -0.6em; }
+.shot-trick.theme-dark :is(.markdown-rendered h3, .HyperMD-header-3, .HyperMD-header-3 .cm-header-3) { color: #ff9dba; }
+
+/* tables: see-through like the headings, not solid slabs */
+.shot-trick.theme-dark .markdown-rendered table {
+  background: rgba(255, 124, 162, 0.055) !important;
+  border: 1px solid rgba(255, 179, 200, 0.13) !important;
+  box-shadow: none !important;
+}
+.shot-trick.theme-dark .bases-table-container { background-color: rgba(255, 124, 162, 0.04); }
+.shot-trick.theme-dark .bases-thead { background-color: rgba(38, 26, 32, 0.92); } /* sticky: rows scroll under it */
+/* the theme's fold moon lands on top of the number pill */
+.shot-trick.theme-dark .cm-line:has(> .cm-formatting-list-ol) .collapse-indicator { translate: -1.1em; }
+
+/* tasks: an empty shot glass, poured when done; other task marks keep the theme's icons */
+.shot-trick.theme-dark input[type="checkbox"].task-list-item-checkbox:is(:not([data-task]), [data-task=""], [data-task=" "], [data-task="x"], [data-task="X"]) {
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%23d8c9d1' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M5.2 13.6H12.8' stroke='%23d8c9d1' stroke-width='1.2'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+.shot-trick.theme-dark input[type="checkbox"].task-list-item-checkbox:checked:is(:not([data-task]), [data-task="x"], [data-task="X"]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.7 5.6H14.3L13.2 16.2H4.8Z' fill='%23ff7ca2'/%3E%3Cpath d='M3.7 5.6H14.3' stroke='%23ffdde4' stroke-width='1.6'/%3E%3Cpath d='M3.2 1.8H14.8L13.2 16.2H4.8Z' fill='none' stroke='%23ffdde4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.shot-trick.theme-dark input[type="checkbox"].task-list-item-checkbox:is(:not([data-task]), [data-task=""], [data-task=" "], [data-task="x"], [data-task="X"])::after {
+  display: none;
+}
+
+/* PhD-Dashboard cards are green-tinted, and PhD-Hub's overdue #a8482f is too dark here */
+.shot-trick.theme-dark .phd-dash { --phd-card-bg: rgba(32, 23, 27, 0.9); --phd-border: #533e49; --phd-muted: #b3a1ac; }
+.shot-trick.theme-dark .phd-hub [data-task-due^="past"] > .tasks-list-text .task-due { color: #ffa25e; }
