@@ -13,8 +13,8 @@ body.shot-trick.theme-dark {
   --color-base-30: #3a2d34;
   --color-base-35: #46363f;
   --color-base-40: #594550;
-  --color-base-50: #bdaeb6;
-  --color-base-60: #a898a1;
+  --color-base-50: #c6b8bf;
+  --color-base-60: #b8a9b1;
   --color-base-70: #ddd2d7;
   --color-base-100: #f1e7eb;
   --background-modifier-border-alt: #3a2d34 !important;
@@ -26,7 +26,7 @@ body.shot-trick.theme-dark {
   --color-orange: #ffa25e;
   --color-orange-rgb: 255, 162, 94;
 
-  --st-paper: linear-gradient(rgba(30, 23, 27, 0.92), rgba(30, 23, 27, 0.92)), var(--st-soft) center / cover fixed, #1e171b;
+  --st-paper: var(--st-dim) center / cover fixed, #1e171b;
   --st-line: rgba(255, 179, 200, 0.14);
   --st-h2: #ffd3df;
   --st-h2-bg: rgba(255, 124, 162, 0.17);
@@ -89,7 +89,7 @@ body.shot-trick.theme-light {
 .shot-trick :is(.markdown-rendered strong, .cm-strong) { color: var(--color-base-100); }
 
 /* one opaque sheet behind text, so stacked tabs never show through each other; an empty tab shows the whole picture */
-.shot-trick:not(#_) :is(.workspace-split.mod-sidedock, .workspace-ribbon, .workspace-tabs.mod-stacked .workspace-tab-header),
+.shot-trick:not(#_) :is(.workspace-split.mod-sidedock, .workspace-ribbon),
 .shot-trick:not(#_) .mod-root :is(.workspace-tabs, .workspace-leaf-content) { background: var(--st-paper); }
 .shot-trick:not(#_) .mod-root :is(.workspace-tabs:has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > [data-type="empty"]), .workspace-leaf-content[data-type="empty"]) { background: none; }
 .shot-trick.theme-light:not(#_):not(#_) .mod-root .workspace-leaf-content[data-type="empty"] { background: #f7d9e2 var(--st-day) center bottom / cover; }
@@ -111,7 +111,7 @@ body.shot-trick.theme-light {
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
-.shot-trick:not(#_) .mod-stacked .workspace-tab-header { flex-shrink: 0 !important; border-color: transparent; box-shadow: none; } /* the theme lets three tabs squeeze it to 1px */
+.shot-trick:not(#_) .mod-stacked .workspace-tab-header { background: var(--color-base-00); flex-shrink: 0 !important; border-color: transparent; box-shadow: none; } /* the theme lets three tabs squeeze it to 1px */
 .shot-trick:not(#_) .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--color-accent); color: var(--color-accent); }
 .shot-trick:not(#_) .nav-folder-title-content { background: none !important; box-shadow: none !important; }
 .shot-trick:not(#_) .nav-folder > .nav-folder-children { border-color: transparent !important; }

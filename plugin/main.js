@@ -56,7 +56,7 @@ module.exports = class ShotTrickSkin extends Plugin {
     // Ultra Lobster's own glass subtheme and custom-background switch
     this.classes = ["shot-trick", "ulu-abaddon-glass-d", "ulu-enable-custom-bg"];
     document.body.addClasses(this.classes);
-    const vars = { "--ulu-custom-bg-snippet": "bg.webp", "--st-soft": "bg-soft.webp", "--st-day": "bg-day.webp" };
+    const vars = { "--ulu-custom-bg-snippet": "bg.webp", "--st-dim": "bg-dim.webp", "--st-day": "bg-day.webp" };
     for (const n of ["shelf", "counter", "shelf-day", "counter-day", "glass", "props"]) vars[`--st-${n}`] = `bar/${n}.svg`;
     for (const v in vars) document.body.style.setProperty(v, `url("${url(vars[v])}")`);
     this.register(() => Object.keys(vars).forEach((v) => document.body.style.removeProperty(v)));

@@ -3,7 +3,7 @@ Run with the shot-trick-art venv: python frames.py  ->  ../plugin/frames/*.webp 
 from pathlib import Path
 import cv2, numpy as np
 from scipy import ndimage as nd
-from PIL import Image, ImageFilter
+from PIL import Image
 
 root = Path(__file__).parent.parent
 W, H, BELT, TALL = 728, 440, 396, 340  # canvas, belt-cross line, horn-to-belt height (2x pixels)
@@ -105,8 +105,11 @@ def main():
     bg = Image.open(root / "source/21.webp").convert("RGB")
     bg = bg.crop((36, 36, bg.width - 36, bg.height - 36))
     bg.save(root / "plugin/bg.webp", quality=90)
-    # what lies behind text: shapes only, no line art
-    bg.resize((960, 540)).filter(ImageFilter.GaussianBlur(9)).save(root / "plugin/bg-soft.webp", quality=92)
+    # what lies behind text: still sharp, but nothing brighter than text can stand on
+    a = np.asarray(bg).astype(float)
+    lum = a @ [0.2126, 0.7152, 0.0722]
+    dim = a * (40 * (1 - np.exp(-lum / 95)) / np.maximum(lum, 1))[..., None] + (22, 16, 19)
+    Image.fromarray(dim.clip(0, 255).round().astype("uint8")).save(root / "plugin/bg-dim.webp", quality=90)
     # light mode, empty tab: finger guns on flat blush
     rgb, a = cut(load(11), 1.55)
     day = Image.new("RGB", (1984, 1116), (247, 217, 226))
