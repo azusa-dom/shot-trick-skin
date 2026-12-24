@@ -1,4 +1,4 @@
-# only code is published: the character art belongs to the game's creators
+# published: the code and the images the plugin loads; source art and icons stay local
 *
 !.gitignore
 !LICENSE
@@ -9,6 +9,9 @@
 !plugin/styles.css
 !plugin/bar/
 !plugin/bar/*.svg
+!plugin/*.webp
+!plugin/frames/
+!plugin/frames/*.webp
 !art/
 !art/frames.py
 !art/icons.py

@@ -2,13 +2,13 @@
 
 一个会对操作作出反应的 Obsidian 角色皮肤：她站在左侧栏的吧台后面，你打字、完成任务、删文件时表情各不相同。附带一套给 macOS 文件夹和 App 换图标的小脚本。
 
-*A character skin for Obsidian: she lives in the sidebar and reacts to what you do. Runs on top of the [Ultra Lobster](https://github.com/ble-ss/Ultra-Lobster) theme. Code only, bring your own art.*
+*A character skin for Obsidian: she lives in the sidebar and reacts to what you do. Runs on top of the [Ultra Lobster](https://github.com/ble-ss/Ultra-Lobster) theme. Unofficial fan work: the character art belongs to the makers of the game and is not covered by the MIT license.*
 
-> 非官方的个人同人作品，灵感来自《酒鬼女神的酒诡》。角色与图像版权归游戏方所有，**本仓库不含任何角色图**，需要自备图片。
+> 非官方的个人同人作品，灵感来自《酒鬼女神的酒诡》。角色图取自游戏官方图，经裁切、抠图和加描边，**版权归游戏方所有，不在 MIT 许可范围内**，请勿商用；权利方如有异议，请开 issue，我会移除。
 
 ## 她会做什么
 
-| 操作 | 反应（帧名） |
+| 操作 | 反应（`plugin/frames/` 里的帧名） |
 |---|---|
 | 打字 | `chin` |
 | 打开文件 | `stand` |
@@ -41,11 +41,9 @@
 需要桌面版 Obsidian 和 Ultra Lobster 主题。
 
 1. 把 `plugin/` 复制到库里，改名为 `.obsidian/plugins/shot-trick-skin/`。
-2. 在这个文件夹里放入图片：
-   - `bg.webp`：深色模式空标签页的图；`bg-soft.webp`：同一张图的模糊版，铺在文字后面。
-   - `bg-day.webp`：浅色模式空标签页的图。
-   - `frames/<帧名>.webp`：上表和待机用到的 27 帧，透明底，画布 728 × 440，人物水平居中、底边贴住画布底部。完整帧名：`smile raise offer toast laugh drunk drink pinch wink bang fluster stand chin spill queasy hold dizzy swirl wince shock reel fall legs1 legs2 nod1 nod2 sleep`
-3. 在设置 → 第三方插件里启用“酒诡皮肤”。
+2. 在设置 → 第三方插件里启用“酒诡皮肤”。
+
+想换成别的角色，替换这些图片即可：`frames/` 里的 27 帧（透明底，画布 728 × 440，人物水平居中、底边贴住画布底部），以及 `bg.webp`（深色空标签页）、`bg-soft.webp`（它的模糊版，铺在文字后面）、`bg-day.webp`（浅色空标签页）。
 
 ## 图片脚本
 
